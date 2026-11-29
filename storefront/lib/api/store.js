@@ -50,7 +50,13 @@ const loadPublicStoreSettings = unstable_cache(async () => {
 
 export async function getPublicStoreSettings() {
   const settings = await loadPublicStoreSettings();
-  return { ...settings, store_name: 'RAZA HOURS' };
+  return {
+    store_phone: '03292946313',
+    store_email: 'muhammadabulubabaattari192@gmail.com',
+    whatsapp_number: '923292946313',
+    ...settings,
+    store_name: 'RAZA HOURS',
+  };
 }
 
 const loadBanners = unstable_cache(async () => {

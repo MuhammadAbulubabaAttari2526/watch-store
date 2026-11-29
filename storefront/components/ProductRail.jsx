@@ -20,7 +20,7 @@ async function Body({ load, empty, featured = false }) {
     return <div className="alert alert--error stack"><p>We could not load these watches. {e.message}</p><RetryButton /></div>;
   }
   if (products.length === 0) return <div className="empty"><p>{empty}</p></div>;
-  return <div className={'product-grid' + (featured ? ' product-grid--featured' : '')}>{products.map((p) => <ProductCard key={p.id} product={p} featured={featured} />)}</div>;
+  return <div className={'product-grid' + (featured ? ' product-grid--featured' : '')}>{products.map((p) => <ProductCard key={p.id} product={p} />)}</div>;
 }
 
 export default function ProductRail({ id, title, load, empty }) {

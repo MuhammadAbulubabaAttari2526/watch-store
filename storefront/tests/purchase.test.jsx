@@ -37,6 +37,7 @@ describe('ProductPurchase', () => {
     await user.click(screen.getByRole('button', { name: 'Increase quantity' }));
     await user.click(screen.getByRole('button', { name: 'Add to cart' }));
     expect(addItem).toHaveBeenCalledWith('v1', 2);
+    expect(screen.getByRole('button', { name: 'Added ✓' })).toBeTruthy();
   });
   it('Buy now adds then goes to checkout', async () => {
     const user = setup();

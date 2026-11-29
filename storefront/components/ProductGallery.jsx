@@ -4,8 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 export default function ProductGallery({ images, title }) {
   const [i, setI] = useState(0);
   const [zoom, setZoom] = useState(false);
+  const [hovering, setHovering] = useState(false);
   const closeRef = useRef(null);
   const cur = images[i];
+  useEffect(() => {
+    if (images.length < 2 || zoom || hovering || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => setI((current) => (current + 1) % images.length), 3500);
+    return () => window.clearInterval(timer);
+  }, [i, images.length, zoom, hovering]);
   useEffect(() => {
     if (!zoom) return;
     const onKey = (e) => e.key === 'Escape' && setZoom(false);
@@ -20,7 +26,9 @@ export default function ProductGallery({ images, title }) {
     e.currentTarget.style.setProperty('--zy', ((e.clientY - r.top) / r.height) * 100 + '%');
   };
   return (
-    <div className="gallery">
+    <div className="gallery"
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHovering(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHovering(false); }}>
       <button type="button" className="gallery__main" onMouseMove={move} onClick={() => setZoom(true)} aria-label="Open larger image">
         <img key={cur.id || cur.url} src={cur.url} alt={`${title}, view ${i + 1} of ${images.length}`} width="900" height="1125" fetchPriority="high" decoding="async" />
       </button>

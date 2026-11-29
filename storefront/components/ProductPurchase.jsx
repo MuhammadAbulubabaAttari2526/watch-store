@@ -43,6 +43,7 @@ export default function ProductPurchase({ product, whatsapp }) {
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState(null);
   const [working, setWorking] = useState(false);
+  const [added, setAdded] = useState(false);
   const [wishlisted, setWishlisted] = useState(false);
   const router = useRouter();
   const { addItem } = useCart();
@@ -80,11 +81,16 @@ export default function ProductPurchase({ product, whatsapp }) {
 
   async function add(buyNow) {
     setNote(null);
+    setAdded(false);
     if (missing) return setNote(`Choose a ${missing.title.toLowerCase()} first.`);
     if (!variant) return setNote('This combination is not available.');
     if (!variant.available) return setNote('This watch is out of stock.');
     setWorking(true);
-    try { await addItem(variant.id, qty); if (buyNow) router.push('/checkout'); }
+    try {
+      await addItem(variant.id, qty);
+      if (buyNow) router.push('/checkout');
+      else setAdded(true);
+    }
     catch (e) { setNote(e.message); }
     finally { setWorking(false); }
   }
@@ -142,7 +148,10 @@ export default function ProductPurchase({ product, whatsapp }) {
       )}
 
       <div className="buy-row pdp__actions">
-        <button type="button" className={'btn pdp__cart' + (working ? ' is-loading' : '')} disabled={working || (variant && !variant.available)} onClick={() => add(false)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 4h2l2 12h10l2-8H6" /><circle cx="9" cy="20" r="1" /><circle cx="17" cy="20" r="1" /></svg>Add to cart</button>
+        <button type="button" className={'btn pdp__cart' + (working ? ' is-loading' : '')} disabled={working || (variant && !variant.available)} onClick={() => add(false)}>
+          <span className={added ? 'add-cart-label is-added' : 'add-cart-label'}>{added ? 'Added ✓' : 'Add to cart'}</span>
+          <svg className="add-cart-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+        </button>
         <button type="button" className={'btn btn--ghost pdp__wishlist' + (wishlisted ? ' is-active' : '')} aria-pressed={wishlisted} onClick={toggleWishlist}>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill={wishlisted ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z" /></svg>
           {wishlisted ? 'Wishlisted' : 'Add to Wishlist'}

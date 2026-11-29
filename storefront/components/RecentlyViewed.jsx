@@ -1,6 +1,6 @@
 'use client';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import ProductCard from './ProductCard';
 
 const KEY = 'veltrix_recent';
 const clean = (x) => x && typeof x.handle === 'string' && typeof x.title === 'string' && (!x.thumbnail || /^(https?:)?\//.test(x.thumbnail));
@@ -20,12 +20,7 @@ export default function RecentlyViewed({ current }) {
     <div className="recent">
       <div className="section-head"><h2 style={{ margin: 0 }}>Recently viewed</h2><hr className="tick-rule" /></div>
       <div className="recent__grid">
-        {items.map((x) => (
-          <Link key={x.handle} href={`/products/${x.handle}`}>
-            <div className="product-card__media">{x.thumbnail ? <img src={x.thumbnail} alt="" loading="lazy" /> : <div className="ph">No image yet</div>}</div>
-            {x.title}
-          </Link>
-        ))}
+        {items.map((x) => <ProductCard key={x.handle} product={x} showPrice={false} />)}
       </div>
     </div>
   );
