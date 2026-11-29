@@ -4,7 +4,7 @@ import CustomerStatusForm from '@/components/admin/CustomerStatusForm';
 import { getAdminCustomer } from '@/lib/admin/server';
 import { formatPrice } from '@/lib/utils/format';
 
-export const metadata = { title: 'Customer details | VELTRIX', robots: { index: false } };
+export const metadata = { title: 'Customer details | RAZA HOURS', robots: { index: false } };
 
 export default async function AdminCustomerPage({ params }) {
   const customer = await getAdminCustomer(params.id);

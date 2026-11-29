@@ -5,7 +5,7 @@ import ProductFilters from '@/components/ProductFilters';
 import Pagination from '@/components/Pagination';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Shop watches | VELTRIX', description: 'Browse VELTRIX watches by collection, category and price.', alternates: { canonical: '/products' } };
+export const metadata = { title: 'Shop watches | RAZA HOURS', description: 'Browse RAZA HOURS watches by collection, category and price.', alternates: { canonical: '/products' } };
 
 const num = (v) => { const n = parseInt(v, 10); return Number.isFinite(n) && n >= 0 ? n : undefined; };
 

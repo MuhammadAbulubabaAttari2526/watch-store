@@ -9,7 +9,7 @@ export const formatPrice = (n, currency = 'PKR') => {
   }
 };
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
-export const whatsappUrl = (text = 'Hello VELTRIX, I have a question.', number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) => {
+export const whatsappUrl = (text = 'Hello RAZA HOURS, I have a question.', number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) => {
   const n = String(number || '').replace(/\D/g, '');
   return n ? `https://wa.me/${n}?text=${encodeURIComponent(text)}` : null;
 };

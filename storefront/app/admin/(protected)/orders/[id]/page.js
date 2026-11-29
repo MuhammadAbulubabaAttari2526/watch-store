@@ -4,7 +4,7 @@ import { getAdminOrder } from '@/lib/admin/server';
 import { OrderStatusForm, PaymentStatusForm } from '@/components/admin/OrderStatusForms';
 import { formatPrice } from '@/lib/utils/format';
 
-export const metadata = { title: 'Order details | VELTRIX', robots: { index: false } };
+export const metadata = { title: 'Order details | RAZA HOURS', robots: { index: false } };
 
 export default async function AdminOrderPage({ params }) {
   const order = await getAdminOrder(params.id);

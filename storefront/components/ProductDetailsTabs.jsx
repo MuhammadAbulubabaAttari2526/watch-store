@@ -42,7 +42,7 @@ function ReviewsPanel({ productId, handle, reviews, ownReview }) {
           {reviews.map((review) => (
             <article className="review-card" key={review.id}>
               <div className="review-card__meta">
-                <span>VELTRIX customer</span>
+                <span>RAZA HOURS customer</span>
                 <time dateTime={review.created_at}>{new Date(review.created_at).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
               </div>
               <ReviewStars value={review.rating} label={`${review.rating} out of 5 stars`} />
@@ -118,7 +118,7 @@ export default function ProductDetailsTabs({ description, specs, warranty, produ
 
       {activeTab === 'description' && (
         <div className="pdp-tabs__body" id="panel-description" role="tabpanel" aria-labelledby="tab-description">
-          {description ? <p className="pre">{description}</p> : <p>This VELTRIX watch pairs classic design with considered details for everyday wear.</p>}
+          {description ? <p className="pre">{description}</p> : <p>This RAZA HOURS watch pairs classic design with considered details for everyday wear.</p>}
         </div>
       )}
       {activeTab === 'specifications' && (

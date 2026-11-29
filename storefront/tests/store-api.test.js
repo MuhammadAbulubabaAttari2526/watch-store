@@ -26,7 +26,7 @@ describe('Supabase store data access', () => {
           id: 'watch-1',
           slug: 'classic-watch',
           title: 'Classic Watch',
-          brand: 'VELTRIX',
+          brand: 'RAZA HOURS',
           case_material: 'Steel',
           images: [{ id: 'image-1', url: 'https://storage.example.test/watch.jpg', position: 0 }],
           collections: [{ id: 'collection-1', name: 'Classics', slug: 'classics' }],
@@ -66,7 +66,7 @@ describe('Supabase store data access', () => {
     expect(result.items[0]).toMatchObject({
       id: 'watch-1',
       handle: 'classic-watch',
-      subtitle: 'VELTRIX',
+      subtitle: 'RAZA HOURS',
       thumbnail: 'https://storage.example.test/watch.jpg',
       price: 36000,
       original: 45000,

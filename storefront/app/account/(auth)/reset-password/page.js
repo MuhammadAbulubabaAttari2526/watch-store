@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import ResetForm from '@/components/account/ResetForm';
-export const metadata = { title: 'Choose a new password | VELTRIX', robots: { index: false } };
+export const metadata = { title: 'Choose a new password | RAZA HOURS', robots: { index: false } };
 export default function Page({ searchParams }) {
   const { code, token_hash: tokenHash } = searchParams;
   return (

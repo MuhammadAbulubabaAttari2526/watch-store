@@ -17,22 +17,20 @@ import AuthProvider from '@/components/AuthProvider';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import MotionEffects from '@/components/MotionEffects';
 import StoreProvider from '@/components/StoreProvider';
-import { getCustomer } from '@/lib/auth/server';
 import { getPublicStoreSettings } from '@/lib/api/store';
 import { SITE_URL } from '@/lib/utils/format';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'VELTRIX | Premium Watches in Pakistan',
+  title: 'RAZA HOURS | Premium Watches in Pakistan',
   icons: { icon: '/favicon.svg' },
-  description: 'Shop VELTRIX watches with delivery across Pakistan and cash on delivery.',
-  openGraph: { title: 'VELTRIX | Premium Watches', description: 'Timeless style. Defining you.', type: 'website', siteName: 'VELTRIX' },
+  description: 'Shop RAZA HOURS watches with delivery across Pakistan and cash on delivery.',
+  openGraph: { title: 'RAZA HOURS | Premium Watches', description: 'Timeless style. Defining you.', type: 'website', siteName: 'RAZA HOURS' },
 };
 export const viewport = { themeColor: '#101010' };
 
 export default async function RootLayout({ children }) {
-  const [c, settings] = await Promise.all([getCustomer(), getPublicStoreSettings()]);
-  const customer = c ? { id: c.id, email: c.email, first_name: c.first_name, last_name: c.last_name, phone: c.phone, role: c.role, status: c.status, addresses: (c.addresses || []).map((a) => ({ id: a.id, address_1: a.address_1, city: a.city, postal_code: a.postal_code, is_default_shipping: a.is_default_shipping })) } : null;
+  const settings = await getPublicStoreSettings();
   return (
     <html lang="en">
       <head>
@@ -42,7 +40,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <StoreProvider currency={settings.currency || 'PKR'}>
-        <AuthProvider customer={customer}>
+        <AuthProvider>
         <CartProvider>
           <MotionEffects />
           <a className="skip-link" href="#main">Skip to content</a>

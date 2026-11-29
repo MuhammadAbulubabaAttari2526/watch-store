@@ -1,6 +1,6 @@
 import { guestOnly } from '@/components/account/guard';
 import ForgotForm from '@/components/account/ForgotForm';
-export const metadata = { title: 'Forgot password | VELTRIX', robots: { index: false } };
+export const metadata = { title: 'Forgot password | RAZA HOURS', robots: { index: false } };
 export default async function Page({ searchParams }) {
   await guestOnly(searchParams.next);
   return (

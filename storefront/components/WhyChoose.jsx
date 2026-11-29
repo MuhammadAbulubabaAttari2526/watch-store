@@ -26,7 +26,7 @@ export default function WhyChoose() {
       <div className="container">
         <div className="why-heading">
           <div className="why-heading__eyebrow"><span>Our advantage</span><i aria-hidden="true" /></div>
-          <h2 id="why-t">Why choose <strong>VELTRIX</strong></h2>
+          <h2 id="why-t">Why choose <strong>RAZA HOURS</strong></h2>
           <p>Experience more than just a product — enjoy a complete shopping experience.</p>
           <span className="why-heading__accent" aria-hidden="true" />
         </div>

@@ -14,10 +14,10 @@ async function load(handle) { try { return await getProduct(handle); } catch { r
 
 export async function generateMetadata({ params }) {
   const p = await load(params.handle);
-  if (!p) return { title: 'Watch not found | VELTRIX' };
-  const description = (p.description || `${p.title} from VELTRIX, delivered across Pakistan.`).replace(/\s+/g, ' ').slice(0, 155);
+  if (!p) return { title: 'Watch not found | RAZA HOURS' };
+  const description = (p.description || `${p.title} from RAZA HOURS, delivered across Pakistan.`).replace(/\s+/g, ' ').slice(0, 155);
   return {
-    title: `${p.title} | VELTRIX`, description,
+    title: `${p.title} | RAZA HOURS`, description,
     alternates: { canonical: `/products/${p.handle}` },
     openGraph: { title: p.title, description, type: 'website', images: p.thumbnail ? [p.thumbnail] : undefined },
   };
@@ -42,7 +42,7 @@ export default async function ProductPage({ params }) {
   const prices = product.variants.map((v) => v.price).filter((n) => n != null);
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Product', name: product.title, description: product.description || undefined,
-    image: images.map((i) => i.url), brand: { '@type': 'Brand', name: 'VELTRIX' },
+    image: images.map((i) => i.url), brand: { '@type': 'Brand', name: 'RAZA HOURS' },
     offers: prices.length ? {
       '@type': 'Offer', priceCurrency: 'PKR', price: Math.min(...prices), url: `${SITE_URL}/products/${product.handle}`,
       availability: product.variants.some((v) => v.available) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
@@ -62,12 +62,12 @@ export default async function ProductPage({ params }) {
             <div className="pdp__eyebrow"><span aria-hidden="true" />{product.collection?.title || 'Premium collection'}</div>
             <h1>{product.title}</h1>
             {product.subtitle && <p className="pdp__subtitle">{product.subtitle}</p>}
-            <ProductPurchase product={product} whatsapp={whatsappUrl('Hello VELTRIX, I would like to order.')} />
+            <ProductPurchase product={product} whatsapp={whatsappUrl('Hello RAZA HOURS, I would like to order.')} />
             <div className="pdp__trust" aria-label="Store benefits">
-              <div><span className="pdp__trust-icon" aria-hidden="true">◇</span><p>Premium Quality</p></div>
-              <div><span className="pdp__trust-icon" aria-hidden="true">▱</span><p>Free Shipping All Over Pakistan</p></div>
-              <div><span className="pdp__trust-icon" aria-hidden="true">↶</span><p>7 Days Easy Return</p></div>
-              <div><span className="pdp__trust-icon" aria-hidden="true">▣</span><p>Secure Payment</p></div>
+              <div><span className="pdp__trust-icon" aria-hidden="true">✓</span><p>Quality checked before dispatch</p></div>
+              <div><span className="pdp__trust-icon" aria-hidden="true">⌁</span><p>Delivery charges shown at checkout</p></div>
+              <div><span className="pdp__trust-icon" aria-hidden="true">₨</span><p>Cash on delivery available</p></div>
+              <div><span className="pdp__trust-icon" aria-hidden="true">?</span><p>Need help? Chat with us on WhatsApp</p></div>
             </div>
             <ProductDetailsTabs
               description={product.description}

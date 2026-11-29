@@ -1,7 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { getSupabasePasswordVerifier, getSupabaseServer } from '@/lib/supabase/server';
 import { requireAdmin } from './server';
 
@@ -153,6 +153,7 @@ export async function updateProductStatusAction(_prev, fd) {
   revalidatePath('/admin');
   revalidatePath('/products');
   revalidatePath('/');
+  revalidateTag('public-store-settings');
   return { ok: 'Product status updated.' };
 }
 
@@ -287,6 +288,7 @@ export async function saveStoreSettingsAction(_prev, fd) {
     }
   }
   revalidatePath('/');
+  revalidateTag('public-store-settings');
   revalidatePath('/checkout');
   revalidatePath('/admin');
   if (cleanupWarning) console.error(`Store settings saved. ${cleanupWarning}`);
@@ -330,6 +332,7 @@ export async function saveBannerAction(_prev, fd) {
   const { error } = await query;
   if (error) return { message: `Could not save banner: ${error.message}` };
   revalidatePath('/');
+  revalidateTag('public-banners');
   revalidatePath('/admin');
   return { ok: 'Banner saved.', done: Date.now() };
 }
@@ -354,6 +357,7 @@ export async function deleteBannerAction(_prev, fd) {
     }
   }
   revalidatePath('/');
+  revalidateTag('public-banners');
   revalidatePath('/admin');
   if (cleanupWarning) console.error(cleanupWarning);
   return { ok: cleanupWarning || 'Banner deleted.' };
@@ -379,6 +383,7 @@ export async function saveTaxonomyAction(_prev, fd) {
   if (error) return { message: `Could not save ${type}: ${error.message}` };
   revalidatePath('/admin');
   revalidatePath('/products');
+  if (type === 'collection') revalidateTag('public-collections');
   return { ok: `${type === 'category' ? 'Category' : 'Collection'} saved.`, done: Date.now() };
 }
 
@@ -392,6 +397,7 @@ export async function deleteTaxonomyAction(_prev, fd) {
   if (error) return { message: `Could not delete ${type}: ${error.message}` };
   revalidatePath('/admin');
   revalidatePath('/products');
+  if (type === 'collection') revalidateTag('public-collections');
   return { ok: `${type === 'category' ? 'Category' : 'Collection'} deleted.` };
 }
 

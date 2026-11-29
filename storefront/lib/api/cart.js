@@ -1,7 +1,8 @@
 import { getSupabaseBrowser } from '@/lib/supabase/client';
 import { toCart } from './mappers';
+import { createId } from '@/lib/utils/id';
 
-export const createCart = () => ({ id: crypto.randomUUID(), items: [], discount: null });
+export const createCart = () => ({ id: createId(), items: [], discount: null });
 export const optionPrice = (option) => option.amount ?? option.price ?? null;
 
 function mapCart(cart) {

@@ -1,4 +1,5 @@
 import Dial from './Dial';
+import Link from 'next/link';
 
 export default function Hero({ banner }) {
   return (
@@ -8,16 +9,20 @@ export default function Hero({ banner }) {
       backgroundPosition: 'center',
     } : undefined}>
       <div className="container hero__grid">
-        <div className="hero__copy">
+        <div className="hero__copy motion-in">
           <p className="hero__eyebrow">{banner?.title || 'Precision in every second'}</p>
           <h1>TIMELESS STYLE. DEFINING YOU.</h1>
           <p>Watches with a classic Swiss spirit, delivered across Pakistan.</p>
-          <a className="btn btn--gold hero__cta" href={banner?.linkUrl || '/products'}>
+          <Link className="btn btn--gold hero__cta" href={banner?.linkUrl || '/products'}>
             <span>Explore collection</span>
             <span className="hero__cta-arrow" aria-hidden="true">→</span>
-          </a>
+          </Link>
+          <div className="hero__trust" aria-label="Store benefits">
+            <span>Cash on delivery</span>
+            <span>Delivery across Pakistan</span>
+          </div>
         </div>
-        <Dial />
+        <Dial className="dial motion-in" />
       </div>
       <div className="container"><hr className="tick-rule tick-rule--gold" /></div>
     </section>

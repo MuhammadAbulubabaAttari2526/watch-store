@@ -27,6 +27,22 @@ export default function CartProvider({ children }) {
     setReady(true);
   }, []);
 
+  const refreshCart = useCallback(async () => {
+    if (!cart?.items?.length) return cart;
+    const refreshed = [];
+    for (const line of cart.items) {
+      try {
+        const next = await api.updateItem({ ...cart, items: refreshed.concat(line) }, line.variantId, line.quantity);
+        refreshed.push(next.items.at(-1));
+      } catch {
+        // Lines no longer available are removed instead of being charged at a stale price.
+      }
+    }
+    const next = { ...cart, items: refreshed };
+    setCart(next);
+    return next;
+  }, [cart]);
+
   useEffect(() => {
     if (!ready) return;
     try {
@@ -56,23 +72,29 @@ export default function CartProvider({ children }) {
     finally { setBusy(false); }
   }, []);
 
+  const keepValidDiscount = useCallback(async (nextCart) => {
+    if (!nextCart?.discount?.code) return nextCart;
+    try { return await api.applyDiscount(nextCart, nextCart.discount.code); }
+    catch { return api.removeDiscount(nextCart); }
+  }, []);
+
   const value = useMemo(() => ({
-    cart, items, count, ready, busy, error, open, shipFrom, setError,
+    cart, items, count, ready, busy, error, open, shipFrom, setError, refreshCart,
     openDrawer: () => setOpen(true), closeDrawer: () => setOpen(false),
     setCartData: setCart,
     addItem: async (variantId, qty) => {
-      const result = await run(() => api.addItem(cart || api.createCart(), variantId, qty));
+      const result = await run(async () => keepValidDiscount(await api.addItem(cart || api.createCart(), variantId, qty)));
       setOpen(true);
       return result;
     },
-    updateItem: (line, qty) => run(() => qty <= 0
+    updateItem: (line, qty) => run(async () => keepValidDiscount(qty <= 0
       ? api.removeItem(cart, line)
-      : api.updateItem(cart, line, qty)),
-    removeItem: (line) => run(() => api.removeItem(cart, line)),
+      : await api.updateItem(cart, line, qty))),
+    removeItem: (line) => run(() => keepValidDiscount(api.removeItem(cart, line))),
     applyCoupon: (code) => run(() => api.applyDiscount(cart, code)),
     removeCoupon: () => run(() => api.removeDiscount(cart)),
     clearCart: () => setCart(null),
-  }), [cart, items, count, ready, busy, error, open, shipFrom, run]);
+  }), [cart, items, count, ready, busy, error, open, shipFrom, run, refreshCart, keepValidDiscount]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

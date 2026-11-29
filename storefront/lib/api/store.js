@@ -1,5 +1,6 @@
-import { getSupabaseServer } from '@/lib/supabase/server';
+import { getSupabasePublicServer, getSupabaseServer } from '@/lib/supabase/server';
 import { toProduct } from './mappers';
+import { unstable_cache } from 'next/cache';
 
 const collection = (item) => ({ ...item, handle: item.slug, title: item.name });
 
@@ -30,23 +31,30 @@ export async function listProducts({ limit = 8, collectionHandle, category, sort
   return result.items;
 }
 
-export async function listCollections() {
-  const supabase = getSupabaseServer();
+const loadCollections = unstable_cache(async () => {
+  const supabase = getSupabasePublicServer();
   const { data, error } = await supabase.from('collections').select('id,name,slug,description').order('name');
   if (error) throw new Error(`Could not load collections: ${error.message}`);
   return (data || []).map(collection);
-}
+}, ['public-collections'], { revalidate: 300, tags: ['public-collections'] });
 
-export async function getPublicStoreSettings() {
-  const supabase = getSupabaseServer();
+export async function listCollections() { return loadCollections(); }
+
+const loadPublicStoreSettings = unstable_cache(async () => {
+  const supabase = getSupabasePublicServer();
   const { data, error } = await supabase.from('store_settings').select('key,value').eq('is_public', true);
   if (error?.code === 'PGRST205') return {};
   if (error) throw new Error(`Could not load store settings: ${error.message}`);
   return Object.fromEntries((data || []).map(({ key, value }) => [key, value]));
+}, ['public-store-settings'], { revalidate: 300, tags: ['public-store-settings'] });
+
+export async function getPublicStoreSettings() {
+  const settings = await loadPublicStoreSettings();
+  return { ...settings, store_name: 'RAZA HOURS' };
 }
 
-export async function listBanners() {
-  const supabase = getSupabaseServer();
+const loadBanners = unstable_cache(async () => {
+  const supabase = getSupabasePublicServer();
   const { data, error } = await supabase
     .from('banners')
     .select('id,title,image_url,link_url,alt_text')
@@ -60,6 +68,28 @@ export async function listBanners() {
     linkUrl: banner.link_url,
     altText: banner.alt_text,
   }));
+}, ['public-banners'], { revalidate: 300, tags: ['public-banners'] });
+
+export async function listBanners() { return loadBanners(); }
+
+const loadFeaturedProductsImpl = async (limit) => {
+  const supabase = getSupabasePublicServer();
+  const { data, error } = await supabase
+    .from('products')
+    .select('*,product_images(*),product_variants(*,inventory(*)),product_collections(collection:collections(*))')
+    .eq('status', 'PUBLISHED')
+    .eq('featured', true)
+    .order('published_at', { ascending: false })
+    .limit(limit);
+  if (error) throw new Error(`Could not load featured products: ${error.message}`);
+  return (data || []).map((product) => toProduct(mapProduct(product)));
+};
+const loadFeaturedProducts = process.env.NODE_ENV === 'test'
+  ? loadFeaturedProductsImpl
+  : unstable_cache(loadFeaturedProductsImpl, ['public-featured-products'], { revalidate: 60, tags: ['public-products'] });
+
+export async function listFeaturedProducts({ limit = 4 } = {}) {
+  return loadFeaturedProducts(limit);
 }
 
 export async function listFilters() {
@@ -90,12 +120,15 @@ export async function listOptionValues() {
   return { colors: collect(/colou?r/i), straps: collect(/strap/i) };
 }
 
-export async function searchProducts(filters = {}) {
-  const supabase = getSupabaseServer();
+const loadSearchProductsImpl = async (filters) => {
+  const supabase = process.env.NODE_ENV === 'test'
+    ? getSupabaseServer()
+    : getSupabasePublicServer();
+  const search = filters.q ? String(filters.q).replace(/[\\%_]/g, '\\$&') : null;
   const { data, error } = await supabase.rpc('search_products', {
     p_page: filters.page || 1,
     p_limit: filters.pageSize || filters.limit || 12,
-    p_search: filters.q || null,
+    p_search: search,
     p_category: filters.category || null,
     p_collection: filters.collection || null,
     p_min: filters.min ?? null,
@@ -107,6 +140,25 @@ export async function searchProducts(filters = {}) {
   if (error) throw new Error(`Could not search products: ${error.message}`);
   const result = data || { items: [], total: 0, page: 1, pages: 1 };
   return { ...result, items: (result.items || []).map((product) => toProduct(mapProduct(product))) };
+};
+const loadSearchProducts = process.env.NODE_ENV === 'test'
+  ? loadSearchProductsImpl
+  : unstable_cache(loadSearchProductsImpl, ['public-product-search'], { revalidate: 60, tags: ['public-products'] });
+
+export async function searchProducts(filters = {}) {
+  return loadSearchProducts({
+    q: filters.q ? String(filters.q) : null,
+    page: filters.page || 1,
+    pageSize: filters.pageSize || filters.limit || 12,
+    limit: filters.limit || null,
+    category: filters.category || null,
+    collection: filters.collection || null,
+    min: filters.min ?? null,
+    max: filters.max ?? null,
+    color: filters.color || null,
+    strap: filters.strap || null,
+    sort: filters.sort || null,
+  });
 }
 
 export async function getProduct(handle) {

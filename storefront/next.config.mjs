@@ -18,6 +18,9 @@ export default {
   output: 'standalone', // small self-contained server for Docker
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: ['@supabase/supabase-js', '@supabase/ssr'],
+  },
   async headers() {
     return [{
       source: '/:path*',

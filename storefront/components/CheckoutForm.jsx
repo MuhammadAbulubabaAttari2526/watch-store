@@ -10,6 +10,7 @@ import CouponForm from './CouponForm';
 import * as api from '@/lib/api/cart';
 import { formatPrice } from '@/lib/utils/format';
 import { normalizePkPhone, PK_CITIES } from '@/lib/utils/phone';
+import { createId } from '@/lib/utils/id';
 import { etaFor, optionsForCity } from '@/lib/config/delivery';
 import { useStoreCurrency } from './StoreProvider';
 
@@ -17,7 +18,7 @@ const EMPTY = { name: '', email: '', phone: '', address: '', city: '', postal: '
 
 export default function CheckoutForm() {
   const router = useRouter();
-  const { cart, items, ready, clearCart, busy } = useCart();
+  const { cart, items, ready, clearCart, busy, refreshCart, setError } = useCart();
   const customer = useAuth();
   const currency = useStoreCurrency();
   const [f, setF] = useState(EMPTY);
@@ -42,6 +43,13 @@ export default function CheckoutForm() {
       address: cur.address || a?.address_1 || '', city: cur.city || a?.city || '', postal: cur.postal || a?.postal_code || '',
     }));
   }, [customer]);
+
+  useEffect(() => {
+    if (!ready || !cart?.items?.length) return;
+    refreshCart().catch(() => setError('We could not refresh your cart. Please try again.'));
+  // Refresh local cart snapshots exactly once on checkout entry.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
 
   // Delivery prices are previews; the backend recalculates the charge at order placement.
   useEffect(() => {
@@ -96,7 +104,7 @@ export default function CheckoutForm() {
     try {
       const [first, ...rest] = f.name.trim().split(/\s+/);
       const result = await placeOrderAction({
-        idempotencyKey: idempotencyKey.current || (idempotencyKey.current = crypto.randomUUID()),
+        idempotencyKey: idempotencyKey.current || (idempotencyKey.current = createId()),
         items: items.map((item) => ({ variantId: item.variantId, quantity: item.quantity })),
         contactEmail: f.email.trim(),
         paymentMethod: 'COD',
@@ -113,7 +121,7 @@ export default function CheckoutForm() {
         },
       });
       if (result?.error) {
-        setFail(result.error);
+        setFail('We could not place your order. Please check your delivery details, cart stock, and coupon, then try again.');
         setPlacing(false);
         return;
       }
@@ -138,7 +146,7 @@ export default function CheckoutForm() {
       try { localStorage.setItem('veltrix_last_order_number', o.orderNumber); } catch {}
       clearCart();
       router.replace('/order/confirmed');
-    } catch (e) { setFail(e.message); setPlacing(false); }
+    } catch { setFail('We could not place your order. Please check your delivery details, cart stock, and coupon, then try again.'); setPlacing(false); }
   }
 
   if (!ready) return <div className="skeleton" style={{ height: 320 }} aria-busy="true" />;
@@ -167,7 +175,7 @@ export default function CheckoutForm() {
           {field('address', 'Address', { autoComplete: 'street-address', maxLength: 255 })}
           <div className="two">
             {field('city', 'City', { list: 'pk-cities', autoComplete: 'address-level2', maxLength: 100 })}
-            {field('postal', 'Postal code (optional)', { inputMode: 'numeric', autoComplete: 'postal-code', maxLength: 20 })}
+          {field('postal', 'Postal code (optional)', { inputMode: 'numeric', autoComplete: 'postal-code', maxLength: 5, pattern: '\\d{5}' })}
           </div>
           <datalist id="pk-cities">{PK_CITIES.map((c) => <option key={c} value={c} />)}</datalist>
           <div className={'field' + (errs.notes ? ' has-error' : '')}><label htmlFor="c-notes">Order notes (optional)</label><textarea id="c-notes" className="input" value={f.notes} onChange={set('notes')} maxLength={1000} aria-invalid={!!errs.notes} aria-describedby="e-notes" /><span className="field__error" id="e-notes" role="alert">{errs.notes}</span></div>

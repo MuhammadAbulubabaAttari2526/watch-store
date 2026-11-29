@@ -4,7 +4,7 @@ import AdminLoginForm from '@/components/admin/AdminLoginForm';
 import { getAdmin } from '@/lib/admin/server';
 import { redirect } from 'next/navigation';
 
-export const metadata = { title: 'Admin login | VELTRIX', robots: { index: false } };
+export const metadata = { title: 'Admin login | RAZA HOURS', robots: { index: false } };
 
 export default async function Page() {
   if (await getAdmin()) redirect('/admin');
@@ -13,7 +13,7 @@ export default async function Page() {
       <main className="admin-login">
         <div className="admin-login__brand">
           <div className="admin-login__identity">
-            <span className="admin-login__wordmark">VELTRIX</span>
+            <span className="admin-login__wordmark">RAZA HOURS</span>
             <span className="admin-login__rule" />
             <p>Innovation in Every Detail</p>
           </div>
@@ -23,7 +23,7 @@ export default async function Page() {
           <div className="admin-login__card">
             <div className="admin-login__crest" aria-hidden="true"><span>V</span></div>
             <h1>Welcome back</h1>
-            <p className="admin-login__copy">Sign in to manage VELTRIX.</p>
+            <p className="admin-login__copy">Sign in to manage RAZA HOURS.</p>
             <AdminLoginForm />
             <div className="admin-login__back-row">
               <span />

@@ -3,7 +3,7 @@ import ProductEditorForm from '@/components/admin/ProductEditorForm';
 import { requireAdmin } from '@/lib/admin/server';
 import { getSupabaseServer } from '@/lib/supabase/server';
 
-export const metadata = { title: 'Add product | VELTRIX', robots: { index: false } };
+export const metadata = { title: 'Add product | RAZA HOURS', robots: { index: false } };
 
 export default async function NewProductPage() {
   await requireAdmin();

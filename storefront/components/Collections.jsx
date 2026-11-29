@@ -17,7 +17,7 @@ function imageForCollection(collection) {
   if (/\bmen|male/.test(key)) return featuredCollections[0].image;
   if (/lux|premium/.test(key)) return featuredCollections[2].image;
   if (/classic|vintage/.test(key)) return featuredCollections[3].image;
-  return featuredCollections[2].image;
+  return null;
 }
 
 async function Body() {
@@ -25,13 +25,13 @@ async function Body() {
   let error;
   try { data = await listCollections(); }
   catch (e) { error = e; }
-  const collections = data.length >= 4
-    ? data.map((collection) => ({
+  const collections = data.length
+    ? data.slice(0, 4).map((collection, index) => ({
       id: collection.id,
       title: collection.title,
       href: `/products?collection=${collection.handle}`,
-      image: imageForCollection(collection),
-      description: 'Explore the collection',
+      image: imageForCollection(collection) || featuredCollections[index].image,
+      description: collection.description || 'Explore the collection',
     }))
     : featuredCollections;
 
@@ -61,6 +61,13 @@ export default function Collections() {
   return (
     <section id="collections" className="section collections-section" aria-label="Shop by collection">
       <div className="container">
+        <div className="collections-heading motion-in">
+          <div>
+            <span>Explore by style</span>
+            <h2>Shop collections</h2>
+          </div>
+          <Link href="/products">View all watches <span aria-hidden="true">→</span></Link>
+        </div>
         <Suspense fallback={<div className="collection-grid" aria-busy="true">{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton" style={{ height: 120 }} />)}</div>}><Body /></Suspense>
       </div>
     </section>

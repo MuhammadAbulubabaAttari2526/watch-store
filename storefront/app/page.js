@@ -4,9 +4,9 @@ import ProductRail from '@/components/ProductRail';
 import BrandStory from '@/components/BrandStory';
 import WhyChoose from '@/components/WhyChoose';
 import Newsletter from '@/components/Newsletter';
-import { listBanners, listProducts } from '@/lib/api/store';
+import { listBanners, listFeaturedProducts, listProducts } from '@/lib/api/store';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export default async function Home() {
   const banners = await listBanners();
@@ -14,7 +14,7 @@ export default async function Home() {
     <>
       <Hero banner={banners[0]} />
       <Collections />
-      <ProductRail id="featured" title="Featured watches" load={() => listProducts({ limit: 4 })}
+      <ProductRail id="featured" title="Featured watches" load={() => listFeaturedProducts({ limit: 4 })}
         empty="No featured watches are available yet." />
       <ProductRail id="best-sellers" title="Best sellers" load={() => listProducts({ limit: 4, collectionHandle: 'best-sellers' })}
         empty="No best sellers are available yet." />

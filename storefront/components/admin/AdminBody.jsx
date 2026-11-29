@@ -50,9 +50,9 @@ export default function AdminBody({ admin, children }) {
   return (
     <div className={`admin-shell${sidebarOpen ? '' : ' admin-shell--collapsed'}`}>
       <aside className="admin-sidebar">
-        <Link className="admin-sidebar__brand" href="/admin" aria-label="VELTRIX Administration home">
+        <Link className="admin-sidebar__brand" href="/admin" aria-label="RAZA HOURS Administration home">
           <span className="admin-sidebar__mark" aria-hidden="true">V</span>
-          <span className="admin-sidebar__wordmark">VELTRIX</span>
+          <span className="admin-sidebar__wordmark">RAZA HOURS</span>
           <span className="admin-sidebar__tagline">PREMIUM WATCHES</span>
         </Link>
         <nav id="admin-navigation" className="admin-nav" aria-label="Admin navigation">
@@ -106,7 +106,7 @@ export default function AdminBody({ admin, children }) {
                 />
                 <button className="visually-hidden" type="submit">Search</button>
               </form>
-            ) : <p><span>VELTRIX</span><i aria-hidden="true">/</i> Administration</p>}
+            ) : <p><span>RAZA HOURS</span><i aria-hidden="true">/</i> Administration</p>}
           </div>
           <div className="admin-globalbar__account">
             <span className="admin-avatar" aria-hidden="true">{initials}</span>

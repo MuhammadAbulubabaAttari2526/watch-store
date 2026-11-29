@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { adminApi } from '@/lib/admin/server';
 import { OrderStatusForm } from '@/components/admin/OrderStatusForms';
 import ProductStatusForm from '@/components/admin/ProductStatusForm';
+import ProductDeleteForm from '@/components/admin/ProductDeleteForm';
 import StoreSettingsForm from '@/components/admin/StoreSettingsForm';
 import BannerManager from '@/components/admin/BannerManager';
 import TaxonomyManager from '@/components/admin/TaxonomyManager';
@@ -11,7 +12,7 @@ import ReviewStatusForm from '@/components/admin/ReviewStatusForm';
 import AdminPasswordForm from '@/components/admin/AdminPasswordForm';
 import { formatPrice } from '@/lib/utils/format';
 
-export const metadata = { title: 'Admin dashboard | VELTRIX', robots: { index: false } };
+export const metadata = { title: 'Admin dashboard | RAZA HOURS', robots: { index: false } };
 
 const money = (value, currency = 'PKR') => formatPrice(Number(value || 0), currency);
 const date = (value) => value ? new Intl.DateTimeFormat('en-PK', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(value)) : '-';
@@ -54,7 +55,7 @@ export default async function Page({ searchParams }) {
     <main className="admin-page">
         <header className="admin-topbar">
           <div>
-            <p>VELTRIX Administration</p>
+            <p>RAZA HOURS Administration</p>
             <h1>{headings[tab]}</h1>
           </div>
           <Link className="admin-store-link" href="/">
@@ -171,8 +172,12 @@ export default async function Page({ searchParams }) {
                         <td><StatusBadge value={product.status} /></td>
                         <td>{stock}</td>
                         <td>{date(product.updatedAt)}</td>
-                        <td><Link className="link-btn" href={`/admin/products/${encodeURIComponent(product.id)}`}>Edit</Link>{' '}
-                          <ProductStatusForm product={product} />
+                        <td>
+                          <div className="admin-product-manage">
+                            <Link className="link-btn" href={`/admin/products/${encodeURIComponent(product.id)}`}>Edit</Link>
+                            <ProductStatusForm product={product} />
+                            <ProductDeleteForm product={product} />
+                          </div>
                         </td>
                       </tr>
                     );

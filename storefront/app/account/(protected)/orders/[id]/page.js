@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getOrder } from '@/lib/auth/server';
 import { formatPrice, whatsappUrl } from '@/lib/utils/format';
 import OrderTrack from '@/components/account/OrderTrack';
-export const metadata = { title: 'Order details | VELTRIX' };
+export const metadata = { title: 'Order details | RAZA HOURS' };
 
 export default async function Page({ params }) {
   let order;
@@ -11,7 +11,7 @@ export default async function Page({ params }) {
   if (!order) notFound();
   const currency = order.currencyCode;
   const a = order.shipping_address || {};
-  const wa = whatsappUrl(`Hello VELTRIX, I have a question about order #${order.display_id}.`);
+  const wa = whatsappUrl(`Hello RAZA HOURS, I have a question about order #${order.display_id}.`);
   return (
     <div className="stack" style={{ '--stack': 'var(--sp-6)' }}>
       <div><Link href="/account/orders" className="link-btn">All orders</Link><h1 style={{ fontSize: 'var(--fs-2xl)', marginTop: 'var(--sp-2)' }}>Order #{order.display_id}</h1>

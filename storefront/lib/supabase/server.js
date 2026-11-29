@@ -41,3 +41,12 @@ export function getSupabasePasswordVerifier() {
     },
   });
 }
+
+// Read-only public data must not depend on request cookies. Besides avoiding a
+// needless auth lookup, this client is safe to use inside Next's data cache.
+export function getSupabasePublicServer() {
+  const { url, key } = getSupabaseConfig();
+  return createClient(url, key, {
+    auth: { autoRefreshToken: false, detectSessionInUrl: false, persistSession: false },
+  });
+}

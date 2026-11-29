@@ -142,7 +142,7 @@ export default function ProductPurchase({ product, whatsapp }) {
       )}
 
       <div className="buy-row pdp__actions">
-        <button type="button" className={'btn pdp__cart' + (working ? ' is-loading' : '')} disabled={working || (variant && !variant.available)} onClick={() => add(false)}><span aria-hidden="true">♧</span>Add to cart</button>
+        <button type="button" className={'btn pdp__cart' + (working ? ' is-loading' : '')} disabled={working || (variant && !variant.available)} onClick={() => add(false)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 4h2l2 12h10l2-8H6" /><circle cx="9" cy="20" r="1" /><circle cx="17" cy="20" r="1" /></svg>Add to cart</button>
         <button type="button" className={'btn btn--ghost pdp__wishlist' + (wishlisted ? ' is-active' : '')} aria-pressed={wishlisted} onClick={toggleWishlist}>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill={wishlisted ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z" /></svg>
           {wishlisted ? 'Wishlisted' : 'Add to Wishlist'}

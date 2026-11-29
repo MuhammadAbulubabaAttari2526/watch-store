@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { whatsappUrl } from '@/lib/utils/format';
 
 export default function Footer({ settings = {} }) {
-  const brand = settings.store_name || 'VELTRIX';
+  const brand = settings.store_name || 'RAZA HOURS';
   const wa = whatsappUrl(`Hello ${brand}, I have a question.`, settings.whatsapp_number);
   return (
     <footer className="site-footer theme-dark">

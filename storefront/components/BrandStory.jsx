@@ -8,7 +8,7 @@ export default function BrandStory() {
           <span className="brand-story__accent" aria-hidden="true" />
         </div>
         <div className="brand-story__copy">
-          <p><strong>VELTRIX</strong> brings classic watch design to Pakistan with clean dials, honest materials and fair prices.</p>
+          <p><strong>RAZA HOURS</strong> brings classic watch design to Pakistan with clean dials, honest materials and fair prices.</p>
           <p>Every watch on this store lists the details the maker supplied, so you know what you are buying before it reaches your door.</p>
         </div>
       </div>

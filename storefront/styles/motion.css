@@ -21,6 +21,29 @@
   animation-delay: 80ms;
 }
 .hero__copy p:not(.hero__eyebrow) { animation-delay: 160ms; }
+.hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 22px;
+  color: #bdb8ad;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  animation: hero-copy-in 850ms 300ms var(--ease) both;
+}
+.hero__trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero__trust span::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  content: "";
+}
 .hero__cta {
   position: relative;
   isolation: isolate;
@@ -216,7 +239,7 @@
   .nav::before {
     margin-bottom: 10px;
     color: var(--gold);
-    content: "DISCOVER VELTRIX";
+    content: "DISCOVER RAZA HOURS";
     font-size: 9px;
     font-weight: 600;
     letter-spacing: .28em;

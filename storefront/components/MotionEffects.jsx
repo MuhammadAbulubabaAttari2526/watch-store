@@ -66,27 +66,24 @@ export default function MotionEffects() {
       if (root.querySelectorAll) targets.push(...root.querySelectorAll(MOTION_TARGETS));
 
       targets.forEach((element) => {
-        if (!element.classList.contains('motion-in')) {
-          const index = element.parentElement
-            ? Array.prototype.indexOf.call(element.parentElement.children, element)
-            : 0;
-          element.style.setProperty('--motion-delay', `${(index % 4) * 90}ms`);
-          element.classList.add('motion-in');
-        }
-
         if (!element.classList.contains('motion-in--shown')) observer.observe(element);
       });
     };
 
     observeTargets(document);
+    let scheduled = false;
     const mutations = new MutationObserver((records) => {
-      records.forEach((record) => {
-        record.addedNodes.forEach((node) => {
-          if (node instanceof Element) observeTargets(node);
+      if (scheduled) return;
+      if (!records.some((record) => record.addedNodes.length)) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        document.querySelectorAll(MOTION_TARGETS).forEach((element) => {
+          if (!element.classList.contains('motion-in--shown')) observer.observe(element);
         });
       });
     });
-    mutations.observe(document.body, { childList: true, subtree: true });
+    mutations.observe(document.body, { childList: true, subtree: false });
 
     return () => {
       mutations.disconnect();

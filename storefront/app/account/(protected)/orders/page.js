@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { listOrders } from '@/lib/auth/server';
 import { formatPrice } from '@/lib/utils/format';
 import Pagination from '@/components/Pagination';
-export const metadata = { title: 'Order history | VELTRIX' };
+export const metadata = { title: 'Order history | RAZA HOURS' };
 
 const label = (o) => (o.status === 'canceled' ? 'Cancelled' : { delivered: 'Delivered', partially_delivered: 'Delivered', shipped: 'Shipped', partially_shipped: 'Shipped', fulfilled: 'Being prepared', partially_fulfilled: 'Being prepared' }[o.fulfillment_status] || 'Order placed');
 

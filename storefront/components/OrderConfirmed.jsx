@@ -25,7 +25,7 @@ export default function OrderConfirmed() {
     </div>
   );
   const currency = o.currency || storeCurrency;
-  const wa = whatsappUrl(`Hello VELTRIX, I placed order #${o.number} (${formatPrice(o.total, currency)}, cash on delivery) for delivery to ${o.address.first_name} ${o.address.last_name || ''} in ${o.address.city}. Please confirm.`);
+  const wa = whatsappUrl(`Hello RAZA HOURS, I placed order #${o.number} (${formatPrice(o.total, currency)}, cash on delivery) for delivery to ${o.address.first_name} ${o.address.last_name || ''} in ${o.address.city}. Please confirm.`);
   return (
     <div className="confirm stack">
       <div className="alert alert--success" role="status">Order placed. Your order number is <strong>#{o.number}</strong>.</div>

@@ -70,6 +70,17 @@ export async function submitProductReviewAction(_prev, fd) {
   }
   if (!product) return { message: 'This watch is not available for reviews.' };
 
+  const { data: deliveredOrder, error: orderError } = await supabase
+    .from('orders')
+    .select('id,order_items!inner(product_id)')
+    .eq('customer_id', user.id)
+    .eq('status', 'DELIVERED')
+    .eq('order_items.product_id', productId)
+    .limit(1)
+    .maybeSingle();
+  if (orderError) return { message: 'We could not verify this review. Please try again.' };
+  if (!deliveredOrder) return { message: 'Reviews are available after a delivered purchase of this watch.' };
+
   const { error } = await supabase.from('reviews').insert({
     product_id: productId,
     customer_id: user.id,

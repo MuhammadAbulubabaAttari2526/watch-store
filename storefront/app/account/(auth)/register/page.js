@@ -1,6 +1,6 @@
 import { guestOnly } from '@/components/account/guard';
 import RegisterForm from '@/components/account/RegisterForm';
-export const metadata = { title: 'Create account | VELTRIX', robots: { index: false } };
+export const metadata = { title: 'Create account | RAZA HOURS', robots: { index: false } };
 export default async function Page({ searchParams }) {
   await guestOnly(searchParams.next);
   return (
