@@ -153,10 +153,10 @@
 .featured-heading__link span { font-size: 1.2rem; }
 .featured-heading__link:hover { background: #c9a267; color: #111; }
 .product-grid--featured {
-  grid-template-columns: minmax(0, 14rem);
-  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  justify-content: start;
 }
-.product-grid--featured > .product-card { width: 100%; }
+.product-grid--featured > .product-card { width: 100%; max-width: 22rem; justify-self: start; }
 .product-card--featured {
   display: block;
   aspect-ratio: 4 / 5.35;
@@ -299,9 +299,9 @@
 .collection-grid a.collection-tile, .collection-grid a.collection-tile:hover { color: #fff; }
 .collection-tile__image, .collection-tile__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
 .collection-tile__image { z-index: 0; object-fit: cover; transition: transform 500ms var(--ease); }
-.collection-tile__shade { z-index: 1; background: linear-gradient(180deg, rgba(0, 0, 0, .02) 38%, rgba(5, 8, 18, .82) 100%), linear-gradient(90deg, rgba(5, 8, 18, .12), transparent); }
+.collection-tile__shade { z-index: 1; background: linear-gradient(180deg, rgba(5, 8, 18, .18) 0%, rgba(5, 8, 18, .38) 38%, rgba(5, 8, 18, .9) 100%), linear-gradient(90deg, rgba(5, 8, 18, .18), transparent); }
 .collection-tile__content { position: relative; z-index: 2; display: grid; gap: 6px; }
-.collection-tile__description { color: #d7b783; font-size: clamp(.66rem, .58rem + .18vw, .78rem); font-weight: 700; letter-spacing: .26em; text-transform: uppercase; }
+.collection-tile__description { display: -webkit-box; max-width: 34ch; overflow: hidden; color: #f0dfc1; font-size: clamp(.62rem, .56rem + .16vw, .72rem); font-weight: 700; letter-spacing: .12em; line-height: 1.5; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); text-transform: uppercase; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .collection-tile h3 { margin: 0 0 2px; font-family: var(--font-display); font-size: clamp(2.15rem, 1.8rem + 1vw, 3rem); line-height: 1; }
 .collection-tile__cta { display: flex; align-items: center; gap: 9px; color: #f7f4ed; font-family: var(--font-display); font-size: clamp(.95rem, .85rem + .25vw, 1.18rem); }
 @media (hover: hover) and (pointer: fine) { a.collection-tile:hover .collection-tile__image { transform: scale(1.04); } }

@@ -28,6 +28,18 @@ test('mobile menu opens, and the cart drawer opens and closes with Escape', asyn
   await expect(page.getByRole('dialog', { name: 'Shopping cart' })).toBeHidden();
 });
 
+test('narrow mobile header fits and the menu closes from its overlay', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/');
+  const header = page.locator('.site-header__bar');
+  expect(await header.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+  await page.locator('.nav-scrim').click({ position: { x: 200, y: 620 } });
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
+});
+
 test('a bad phone number blocks checkout on the page', async ({ page }) => {
   await page.goto('/products');
   const first = page.locator('.product-card__link').first();

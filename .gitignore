@@ -1,6 +1,7 @@
 node_modules
 .next
 dist
+storefront/test-results/
 .env
 .env.*
 !.env.example
