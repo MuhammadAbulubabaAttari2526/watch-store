@@ -79,7 +79,7 @@ export default function ProductPurchase({ product, whatsapp }) {
   const max = variant?.quantity ? Math.min(variant.quantity, 10) : 10;
   const status = !variant ? null : variant.available ? (variant.quantity != null && variant.quantity <= 5 ? `Only ${variant.quantity} left` : 'In stock') : 'Out of stock';
 
-  async function add(buyNow) {
+  async function add(buyNow, source) {
     setNote(null);
     setAdded(false);
     if (missing) return setNote(`Choose a ${missing.title.toLowerCase()} first.`);
@@ -87,7 +87,8 @@ export default function ProductPurchase({ product, whatsapp }) {
     if (!variant.available) return setNote('This watch is out of stock.');
     setWorking(true);
     try {
-      await addItem(variant.id, qty);
+      if (buyNow) await addItem(variant.id, qty);
+      else await addItem(variant.id, qty, source);
       if (buyNow) router.push('/checkout');
       else setAdded(true);
     }
@@ -148,7 +149,7 @@ export default function ProductPurchase({ product, whatsapp }) {
       )}
 
       <div className="buy-row pdp__actions">
-        <button type="button" className={'btn pdp__cart' + (working ? ' is-loading' : '')} disabled={working || (variant && !variant.available)} onClick={() => add(false)}>
+        <button type="button" className={'btn pdp__cart' + (working ? ' is-loading' : '')} disabled={working || (variant && !variant.available)} onClick={(event) => add(false, event.currentTarget)}>
           <span className={added ? 'add-cart-label is-added' : 'add-cart-label'}>{added ? 'Added ✓' : 'Add to cart'}</span>
           <svg className="add-cart-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
         </button>

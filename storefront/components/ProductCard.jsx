@@ -24,7 +24,8 @@ function FeaturedCartAction({ product }) {
     : variant ? (variant.available ? 'Add to Cart' : 'Sold Out')
       : 'View Details';
 
-  async function addToCart() {
+  async function addToCart(event) {
+    const source = event.currentTarget;
     if (needsChoice || !variant) {
       router.push(`/products/${product.handle}`);
       return;
@@ -34,7 +35,7 @@ function FeaturedCartAction({ product }) {
     setAdded(false);
     setError('');
     try {
-      await addItem(variant.id, 1);
+      await addItem(variant.id, 1, source);
       setAdded(true);
     } catch (caught) {
       setError(caught.message);

@@ -35,8 +35,9 @@ describe('ProductPurchase', () => {
     const user = setup();
     await user.click(screen.getByRole('button', { name: /^Steel/ }));
     await user.click(screen.getByRole('button', { name: 'Increase quantity' }));
-    await user.click(screen.getByRole('button', { name: 'Add to cart' }));
-    expect(addItem).toHaveBeenCalledWith('v1', 2);
+    const addButton = screen.getByRole('button', { name: 'Add to cart' });
+    await user.click(addButton);
+    expect(addItem).toHaveBeenCalledWith('v1', 2, addButton);
     expect(screen.getByRole('button', { name: 'Added ✓' })).toBeTruthy();
   });
   it('Book now adds then goes to checkout', async () => {

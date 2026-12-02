@@ -1,6 +1,7 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import * as api from '@/lib/api/cart';
+import { flyToCart } from '@/lib/utils/cart-motion';
 
 const Ctx = createContext(null);
 export const useCart = () => useContext(Ctx);
@@ -82,10 +83,17 @@ export default function CartProvider({ children }) {
     cart, items, count, ready, busy, error, open, shipFrom, setError, refreshCart,
     openDrawer: () => setOpen(true), closeDrawer: () => setOpen(false),
     setCartData: setCart,
-    addItem: async (variantId, qty) => {
-      const result = await run(async () => keepValidDiscount(await api.addItem(cart || api.createCart(), variantId, qty)));
-      setOpen(true);
-      return result;
+    addItem: async (variantId, qty, source) => {
+      const flight = source ? flyToCart(source) : null;
+      try {
+        const result = await run(async () => keepValidDiscount(await api.addItem(cart || api.createCart(), variantId, qty)));
+        if (flight) await flight.finished;
+        setOpen(true);
+        return result;
+      } catch (caught) {
+        flight?.cancel();
+        throw caught;
+      }
     },
     updateItem: (line, qty) => run(async () => keepValidDiscount(qty <= 0
       ? api.removeItem(cart, line)
