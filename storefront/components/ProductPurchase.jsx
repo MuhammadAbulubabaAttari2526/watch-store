@@ -143,7 +143,7 @@ export default function ProductPurchase({ product, whatsapp }) {
             <input value={qty} readOnly aria-label="Quantity" />
             <button type="button" onClick={() => setQty(Math.min(max, qty + 1))} aria-label="Increase quantity">+</button>
           </div>
-          <button type="button" className="pdp__buy-now" disabled={working || !variant.available} onClick={() => add(true)}>Buy now</button>
+          <button type="button" className="pdp__buy-now" disabled={working || !variant.available} onClick={() => add(true)}>Book now</button>
         </div>
       )}
 

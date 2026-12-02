@@ -8,11 +8,26 @@ export default function Footer({ settings = {} }) {
     <footer className="site-footer theme-dark">
       <div className="container footer__main">
         <div className="footer__brand">
+          <span className="footer__eyebrow">Time, refined</span>
           <Link className="footer__logo" href="/">{brand}</Link>
-          <p>Timeless style. Defining you.</p>
-          {settings.store_phone && <a href={`tel:${String(settings.store_phone).replace(/[^\d+]/g, '')}`}>{settings.store_phone}</a>}
-          {settings.store_email && <a href={`mailto:${settings.store_email}`}>{settings.store_email}</a>}
-          <span className="footer__accent-line" aria-hidden="true" />
+          <p className="footer__tagline">Timeless style. Defining you.</p>
+          {(settings.store_phone || settings.store_email) && (
+            <div className="footer__contact">
+              <span className="footer__section-label">Contact</span>
+              <div className="footer__contact-list">
+                {settings.store_phone && (
+                  <a className="footer__contact-link" href={`tel:${String(settings.store_phone).replace(/[^\d+]/g, '')}`}>
+                    <span>Phone</span><strong>{settings.store_phone}</strong>
+                  </a>
+                )}
+                {settings.store_email && (
+                  <a className="footer__contact-link" href={`mailto:${settings.store_email}`}>
+                    <span>Email</span><strong>{settings.store_email}</strong>
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
           <nav className="footer__social" aria-label="Social links">
             {wa && (
               <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
@@ -34,6 +49,7 @@ export default function Footer({ settings = {} }) {
           </nav>
         </div>
         <div className="footer__nav-wrap">
+          <span className="footer__section-label">Explore</span>
           <nav className="footer__nav" aria-label="Footer">
             <Link href="/products">Shop <span>›</span></Link>
             <Link href="/#collections">Collections <span>›</span></Link>

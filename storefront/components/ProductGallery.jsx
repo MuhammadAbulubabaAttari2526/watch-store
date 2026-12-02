@@ -31,6 +31,7 @@ export default function ProductGallery({ images, title }) {
       onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHovering(false); }}>
       <button type="button" className="gallery__main" onMouseMove={move} onClick={() => setZoom(true)} aria-label="Open larger image">
         <img key={cur.id || cur.url} src={cur.url} alt={`${title}, view ${i + 1} of ${images.length}`} width="900" height="1125" fetchPriority="high" decoding="async" />
+        <span className="gallery__counter" aria-hidden="true">{String(i + 1).padStart(2, '0')} <i>/</i> {String(images.length).padStart(2, '0')}</span>
       </button>
       {images.length > 1 && (
         <ul className="gallery__thumbs">

@@ -63,6 +63,13 @@ export default function Header({ settings = {} }) {
         </div>
         <SearchDialog open={searching} onClose={() => setSearching(false)} />
       </header>
+      <div className="brand-intro" aria-hidden="true">
+        <div className={'brand-intro__mark' + (settings.store_logo_url ? ' brand-intro__mark--image' : '')}>
+          {settings.store_logo_url
+            ? <img src={settings.store_logo_url} alt="" />
+            : <span>{brandName}</span>}
+        </div>
+      </div>
       <button
         className={'nav-scrim' + (open ? ' is-active' : '')}
         type="button"

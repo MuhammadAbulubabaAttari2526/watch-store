@@ -39,10 +39,10 @@ describe('ProductPurchase', () => {
     expect(addItem).toHaveBeenCalledWith('v1', 2);
     expect(screen.getByRole('button', { name: 'Added ✓' })).toBeTruthy();
   });
-  it('Buy now adds then goes to checkout', async () => {
+  it('Book now adds then goes to checkout', async () => {
     const user = setup();
     await user.click(screen.getByRole('button', { name: /^Steel/ }));
-    await user.click(screen.getByRole('button', { name: 'Buy now' }));
+    await user.click(screen.getByRole('button', { name: 'Book now' }));
     expect(addItem).toHaveBeenCalledWith('v1', 1);
     expect(push).toHaveBeenCalledWith('/checkout');
   });

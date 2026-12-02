@@ -33,7 +33,7 @@ export default async function ProductsPage({ searchParams }) {
   const activeCollection = filters?.collections.find((c) => c.handle === q.collection);
 
   return (
-    <section className="section">
+    <section className="section shop-page">
       <div className="container">
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Watches</span></nav>
         <div className="section-head"><h1 style={{ fontSize: 'var(--fs-2xl)', margin: 0 }}>{q.q ? `Results for \u201c${q.q}\u201d` : activeCollection ? activeCollection.title : 'All watches'}</h1><hr className="tick-rule" /></div>
