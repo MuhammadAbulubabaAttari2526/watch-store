@@ -52,7 +52,7 @@ export default async function Page({ searchParams }) {
   };
 
   return (
-    <main className="admin-page">
+    <main className={`admin-page${tab === 'overview' ? ' admin-page--overview' : ''}`}>
         <header className="admin-topbar">
           <div>
             <p>RAZA HOURS Administration</p>

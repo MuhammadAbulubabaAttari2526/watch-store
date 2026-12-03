@@ -18,6 +18,15 @@ body.admin-ui #main > .skip-link {
   display: none !important;
 }
 
+body:has(.admin-shell) .announcement,
+body:has(.admin-shell) .site-header,
+body:has(.admin-shell) .site-footer,
+body:has(.admin-shell) .wa-fab,
+body:has(.admin-shell) .cart-drawer,
+body:has(.admin-shell) #main > .skip-link {
+  display: none !important;
+}
+
 body.admin-ui main#main {
   min-height: 100vh;
   padding: 0;
@@ -1557,4 +1566,228 @@ body.admin-ui main#main {
   .admin-metric__trend { width: .85rem; height: .85rem; }
   .admin-table th,
   .admin-table td { padding: .7rem; }
+}
+
+.admin-page--overview .admin-topbar {
+  align-items: center;
+  padding-block: .2rem .35rem;
+}
+
+.admin-page--overview .admin-topbar > div {
+  padding-left: 1rem;
+  border-left: 2px solid #c4a45a;
+}
+
+.admin-page--overview .admin-topbar p {
+  margin-bottom: .6rem;
+  color: #806b47;
+}
+
+.admin-page--overview .admin-topbar h1 {
+  font-size: clamp(2.4rem, 3.8vw, 3.35rem);
+  letter-spacing: -.025em;
+}
+
+.admin-page--overview .admin-metrics {
+  gap: 1rem;
+}
+
+.admin-page--overview .admin-metrics article {
+  position: relative;
+  isolation: isolate;
+  min-height: 8.6rem;
+  border-color: #e8e1d5;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #fffefa, #fff 72%);
+  box-shadow: 0 10px 28px rgba(35, 29, 19, .055);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.admin-page--overview .admin-metrics article::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, #c4a45a, rgba(196, 164, 90, .12));
+  content: "";
+}
+
+.admin-page--overview .admin-metrics article:hover {
+  border-color: rgba(166, 126, 67, .55);
+  box-shadow: 0 16px 34px rgba(35, 29, 19, .1);
+  transform: translateY(-2px);
+}
+
+.admin-page--overview .admin-metric__icon {
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 1px solid rgba(196, 164, 90, .24);
+  border-radius: .9rem;
+  background: linear-gradient(145deg, #22211d, #111317);
+  color: #d7b875;
+}
+
+.admin-page--overview .admin-metric__icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.admin-page--overview .admin-metric__label {
+  color: #75684e;
+  letter-spacing: .12em;
+}
+
+.admin-page--overview .admin-metric__trend {
+  display: none;
+}
+
+.admin-page--overview .admin-metrics article strong {
+  color: #171613;
+  font-size: clamp(1.65rem, 2vw, 2rem);
+  letter-spacing: -.025em;
+}
+
+.admin-page--overview .admin-metrics article small {
+  color: #777166;
+}
+
+.admin-page--overview .admin-grid {
+  gap: 1rem;
+}
+
+.admin-page--overview .admin-panel {
+  border-color: #e8e1d5;
+  border-radius: 1rem;
+  box-shadow: 0 10px 28px rgba(35, 29, 19, .05);
+}
+
+.admin-page--overview .admin-panel__head {
+  min-height: 4rem;
+  padding-inline: 1.2rem;
+  border-bottom-color: #ece6dc;
+  background: linear-gradient(110deg, #fffefa, #faf8f3);
+}
+
+.admin-page--overview .admin-panel__head h2 {
+  font-size: 1.3rem;
+}
+
+.admin-page--overview .admin-view-all {
+  min-height: 2rem;
+  padding: .35rem .7rem;
+  border: 1px solid #e8ddc8;
+  border-radius: 999px;
+  background: #fffefa;
+  color: #72582d !important;
+  font-size: .75rem !important;
+  text-decoration: none !important;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.admin-page--overview .admin-view-all:hover {
+  border-color: #c4a45a;
+  background: #f7f1e4;
+}
+
+.admin-page--overview .admin-table th {
+  background: #f8f5ef;
+  color: #75684e;
+  letter-spacing: .08em;
+}
+
+.admin-page--overview .admin-empty-state {
+  min-height: 11rem;
+  background: radial-gradient(ellipse at 50% 20%, rgba(196, 164, 90, .07), transparent 58%);
+}
+
+.admin-page--overview .admin-empty-state svg {
+  width: 2.7rem;
+  height: 2.7rem;
+  padding: .45rem;
+  border: 1px solid #e8ddc8;
+  border-radius: .85rem;
+  background: #fbf8f1;
+}
+
+.admin-page--overview .admin-stock li {
+  padding: .8rem 1rem;
+  border-bottom-color: #eee9e0;
+  transition: background-color 180ms ease;
+}
+
+.admin-page--overview .admin-stock li:hover {
+  background: #fcfaf6;
+}
+
+.admin-page--overview .admin-stock__image {
+  border: 1px solid #e9e3d8;
+  border-radius: .8rem;
+  background: #f6f3ed;
+}
+
+@media (max-width: 48em) {
+  .admin-globalbar {
+    border-bottom: 1px solid rgba(211, 180, 110, .2);
+    background: rgba(8, 12, 19, .96);
+    color: #f7f8fa;
+    box-shadow: 0 6px 20px rgba(8, 11, 17, .14);
+  }
+
+  .admin-globalbar__left > p { color: #b9c0cc; }
+  .admin-globalbar__account { color: #f1eee5; }
+  .admin-globalbar__account .admin-avatar {
+    border: 1px solid rgba(211, 180, 110, .55);
+    background: #242a33;
+    color: #e0bd72;
+  }
+
+  .admin-page--overview .admin-metrics article {
+    min-height: 7.3rem;
+    padding: .85rem;
+  }
+}
+
+@media (min-width: 40.01em) and (max-width: 48em) {
+  .admin-nav {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: .15rem;
+  }
+
+  .admin-nav a {
+    min-height: 3rem;
+    padding-inline: .1rem;
+    font-size: .55rem;
+    white-space: nowrap;
+  }
+
+  .admin-nav a svg { width: 1rem; height: 1rem; }
+  .admin-nav a span { overflow-wrap: normal; }
+}
+
+@media (max-width: 32em) {
+  .admin-page--overview .admin-topbar h1 { font-size: 2.3rem; }
+  .admin-page--overview .admin-metrics { gap: .65rem; }
+  .admin-page--overview .admin-metrics article {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    min-height: 7.6rem;
+    column-gap: 0;
+    border-radius: .8rem;
+  }
+  .admin-page--overview .admin-metric__top,
+  .admin-page--overview .admin-metrics article strong,
+  .admin-page--overview .admin-metrics article small { grid-column: 1; }
+  .admin-page--overview .admin-metric__icon {
+    width: 2.45rem;
+    height: 2.45rem;
+    border-radius: .75rem;
+  }
+  .admin-page--overview .admin-metric__icon svg { width: 1.25rem; height: 1.25rem; }
+  .admin-page--overview .admin-metrics article strong { font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-page--overview .admin-metrics article,
+  .admin-page--overview .admin-stock li,
+  .admin-page--overview .admin-view-all { transition: none; }
+  .admin-page--overview .admin-metrics article:hover { transform: none; }
 }
