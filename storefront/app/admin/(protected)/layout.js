@@ -3,5 +3,5 @@ import { requireAdmin } from '@/lib/admin/server';
 
 export default async function Layout({ children }) {
   const admin = await requireAdmin();
-  return <AdminBody admin={admin}>{children}</AdminBody>;
+  return <AdminBody admin={admin} initialOrderNotificationCursor={new Date().toISOString()}>{children}</AdminBody>;
 }

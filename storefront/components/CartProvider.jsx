@@ -40,7 +40,7 @@ export default function CartProvider({ children }) {
       }
     }
     const next = { ...cart, items: refreshed };
-    setCart(next);
+    setCart((current) => current === cart ? next : current);
     return next;
   }, [cart]);
 

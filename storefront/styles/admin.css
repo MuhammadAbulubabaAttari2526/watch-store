@@ -299,17 +299,6 @@ body.admin-ui main#main {
   text-decoration: none;
 }
 
-.admin-sidebar__mark {
-  height: 2rem;
-  margin-bottom: .2rem;
-  color: #d3b46e;
-  font-family: var(--font-display);
-  font-size: 2.55rem;
-  font-style: italic;
-  line-height: .8;
-  transform: scaleX(1.2);
-}
-
 .admin-sidebar__wordmark {
   font-family: var(--font-display);
   font-size: 1.45rem;
@@ -446,10 +435,6 @@ body.admin-ui main#main {
   margin-bottom: 1.5rem;
 }
 
-.admin-shell--collapsed .admin-sidebar__mark {
-  margin: 0;
-}
-
 .admin-shell--collapsed .admin-sidebar__wordmark,
 .admin-shell--collapsed .admin-sidebar__tagline,
 .admin-shell--collapsed .admin-nav a span,
@@ -490,37 +475,6 @@ body.admin-ui main#main {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-}
-
-.admin-menu-toggle {
-  width: 2.7rem;
-  height: 2.7rem;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-right: 1px solid #222b38;
-  background: transparent;
-  color: #e3e7ed;
-}
-
-.admin-menu-toggle svg {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.admin-menu-toggle:hover {
-  color: #d3b46e;
-}
-
-.admin-menu-toggle:focus-visible {
-  border-radius: .35rem;
-  outline: 2px solid #d3b46e;
-  outline-offset: -2px;
-}
-
-.admin-menu-toggle:active {
-  background: #171d27;
 }
 
 .admin-globalbar__left > p {
@@ -1524,7 +1478,6 @@ body.admin-ui main#main {
     backdrop-filter: blur(18px) saturate(145%);
   }
   .admin-globalbar__left { gap: .65rem; }
-  .admin-menu-toggle { width: 2.5rem; height: 2.7rem; }
   .admin-shell .admin-content { padding-top: 1.45rem; padding-bottom: calc(8.5rem + env(safe-area-inset-bottom)); }
   .admin-shell--collapsed .admin-content { padding-bottom: 2rem; }
   .admin-catalog-head { align-items: flex-start; }
@@ -1538,7 +1491,6 @@ body.admin-ui main#main {
   .admin-globalbar__left > p { font-size: .65rem; }
   .admin-global-search { min-height: 2.7rem; width: 100%; padding-inline: .7rem; }
   .admin-global-search input { font-size: .78rem; }
-  .admin-menu-toggle { width: 2rem; border-right: 0; }
   .admin-globalbar__account > span:last-child { display: none; }
   .admin-shell .admin-content { padding: 1.25rem .8rem calc(8.5rem + env(safe-area-inset-bottom)); }
   .admin-shell--collapsed .admin-content { padding-bottom: 2rem; }
@@ -1790,4 +1742,64 @@ body.admin-ui main#main {
   .admin-page--overview .admin-stock li,
   .admin-page--overview .admin-view-all { transition: none; }
   .admin-page--overview .admin-metrics article:hover { transform: none; }
+}
+
+.admin-order-notifications {
+  position: fixed;
+  z-index: 120;
+  top: 4.5rem;
+  right: 1.25rem;
+  display: grid;
+  gap: .6rem;
+  width: min(24rem, calc(100vw - 2rem));
+}
+
+.admin-order-notification,
+.admin-order-notifications__error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: .85rem 1rem;
+  border: 1px solid #e8ddc8;
+  border-radius: .8rem;
+  background: #fffefa;
+  color: #24211b;
+  box-shadow: 0 12px 32px rgba(17, 19, 23, .16);
+  font-size: .85rem;
+}
+
+.admin-order-notification > span {
+  display: grid;
+  gap: .25rem;
+}
+
+.admin-order-notification a {
+  color: #72582d;
+  font-weight: 700;
+}
+
+.admin-order-notification button {
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+  color: #615b50;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.admin-order-notification button:hover {
+  background: #f3efe6;
+}
+
+.admin-order-notifications__error {
+  border-color: #e8c1bd;
+  color: #842d25;
+}
+
+@media (max-width: 32em) {
+  .admin-order-notifications { top: 4rem; right: 1rem; }
 }

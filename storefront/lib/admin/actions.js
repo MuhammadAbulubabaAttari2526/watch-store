@@ -80,6 +80,26 @@ export async function updateOrderStatusAction(_prev, fd) {
   return { ok: 'Order status updated.' };
 }
 
+export async function getNewAdminOrdersAction(since) {
+  await requireAdmin();
+  if (typeof since !== 'string') {
+    throw new Error('A valid order notification cursor is required.');
+  }
+  const cursor = new Date(since);
+  if (!Number.isFinite(cursor.getTime())) {
+    throw new Error('A valid order notification cursor is required.');
+  }
+
+  const { data, error } = await getSupabaseServer()
+    .from('orders')
+    .select('id,order_number,created_at')
+    .gt('created_at', cursor.toISOString())
+    .order('created_at', { ascending: true })
+    .limit(20);
+  if (error) throw new Error(`Could not check for new orders: ${error.message}`);
+  return data || [];
+}
+
 export async function updatePaymentStatusAction(_prev, fd) {
   await requireAdmin();
   const id = text(fd, 'id');

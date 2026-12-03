@@ -264,20 +264,21 @@
   .header-tools .icon-btn { width: 40px; height: 42px; }
   .menu-btn {
     display: flex;
-    justify-content: center;
-    gap: 7px;
+    justify-content: flex-start;
+    gap: 8px;
     width: auto;
-    min-width: 72px;
-    padding: 0 10px;
-    border: 1px solid rgba(197, 164, 109, .65);
-    border-radius: 999px;
-    color: var(--gold);
-    transition: background-color 250ms var(--ease), border-color 250ms var(--ease), color 250ms var(--ease);
+    min-width: 82px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #302d27;
+    transition: color 250ms var(--ease);
   }
-  .menu-btn:hover, .menu-btn[aria-expanded="true"] { background: var(--obsidian); border-color: var(--gold); color: var(--ivory); }
-  .menu-btn__label { font-size: 9px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+  .menu-btn:hover, .menu-btn[aria-expanded="true"] { background: transparent; border: 0; color: #755a2e; }
+  .menu-btn__label { display: inline; font-size: 9px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
 
-  .menu-icon { overflow: visible; }
+  .menu-icon { width: 22px; height: 22px; overflow: visible; color: #302d27; }
   .menu-icon__line {
     transform-box: fill-box;
     transform-origin: center;

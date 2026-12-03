@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useFormState } from 'react-dom';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { adminLogoutAction } from '@/lib/admin/actions';
 import { Notice } from '@/components/account/Field';
+import AdminOrderNotifications from './AdminOrderNotifications';
 
 const navigation = [
   ['overview', 'Overview', 'M0 3h7v7H0zM10 3h7v7h-7zM0 13h7v7H0zM10 13h7v7h-7z', '/admin'],
@@ -22,7 +23,7 @@ function AdminIcon({ path }) {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>;
 }
 
-export default function AdminBody({ admin, children }) {
+export default function AdminBody({ admin, children, initialOrderNotificationCursor }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const requestedTab = searchParams.get('tab');
@@ -37,7 +38,7 @@ export default function AdminBody({ admin, children }) {
   const displayName = [admin?.firstName, admin?.lastName].filter(Boolean).join(' ') || admin?.email || 'Administrator';
   const initials = displayName.slice(0, 1).toUpperCase();
   const canSearch = ['products', 'orders', 'customers'].includes(sectionName);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const sidebarOpen = true;
   const [logoutState, logoutAction] = useFormState(adminLogoutAction, {});
 
   useEffect(() => {
@@ -51,7 +52,6 @@ export default function AdminBody({ admin, children }) {
     <div className={`admin-shell${sidebarOpen ? '' : ' admin-shell--collapsed'}`}>
       <aside className="admin-sidebar">
         <Link className="admin-sidebar__brand" href="/admin" aria-label="RAZA HOURS Administration home">
-          <span className="admin-sidebar__mark" aria-hidden="true">V</span>
           <span className="admin-sidebar__wordmark">RAZA HOURS</span>
           <span className="admin-sidebar__tagline">PREMIUM WATCHES</span>
         </Link>
@@ -83,16 +83,6 @@ export default function AdminBody({ admin, children }) {
       <div className="admin-main">
         <header className="admin-globalbar">
           <div className="admin-globalbar__left">
-            <button
-              className="admin-menu-toggle"
-              type="button"
-              aria-label={sidebarOpen ? 'Collapse navigation' : 'Expand navigation'}
-              aria-expanded={sidebarOpen}
-              aria-controls="admin-navigation"
-              onClick={() => setSidebarOpen((open) => !open)}
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-            </button>
             {canSearch ? (
               <form className="admin-global-search" action="/admin" role="search">
                 <input type="hidden" name="tab" value={sectionName} />
@@ -112,6 +102,7 @@ export default function AdminBody({ admin, children }) {
             <span className="admin-avatar" aria-hidden="true">{initials}</span>
             <span>{displayName}</span>
           </div>
+          <AdminOrderNotifications initialCursor={initialOrderNotificationCursor} />
         </header>
         <div className="admin-content">{children}</div>
       </div>
